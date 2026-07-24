@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
-import { buildApiUrl, normalizeRecords } from '../api';
+import { normalizeRecords } from '../api';
+
+const codespaceName = import.meta.env.VITE_CODESPACE_NAME;
+const ACTIVITIES_API_URL = codespaceName
+  ? `https://${codespaceName}-8000.app.github.dev/api/activities`
+  : 'http://localhost:8000/api/activities';
 
 function Activities() {
   const [items, setItems] = useState([]);
@@ -11,7 +16,7 @@ function Activities() {
 
     async function loadActivities() {
       try {
-        const response = await fetch(buildApiUrl('activities'));
+        const response = await fetch(ACTIVITIES_API_URL);
         if (!response.ok) {
           throw new Error('Unable to load activities.');
         }

@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
-import { buildApiUrl, normalizeRecords } from '../api';
+import { normalizeRecords } from '../api';
+
+const codespaceName = import.meta.env.VITE_CODESPACE_NAME;
+const LEADERBOARD_API_URL = codespaceName
+  ? `https://${codespaceName}-8000.app.github.dev/api/leaderboard`
+  : 'http://localhost:8000/api/leaderboard';
 
 function Leaderboard() {
   const [items, setItems] = useState([]);
@@ -11,7 +16,7 @@ function Leaderboard() {
 
     async function loadLeaderboard() {
       try {
-        const response = await fetch(buildApiUrl('leaderboard'));
+        const response = await fetch(LEADERBOARD_API_URL);
         if (!response.ok) {
           throw new Error('Unable to load leaderboard.');
         }

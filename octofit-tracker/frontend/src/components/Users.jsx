@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
-import { buildApiUrl, normalizeRecords } from '../api';
+import { normalizeRecords } from '../api';
+
+const codespaceName = import.meta.env.VITE_CODESPACE_NAME;
+const USERS_API_URL = codespaceName
+  ? `https://${codespaceName}-8000.app.github.dev/api/users`
+  : 'http://localhost:8000/api/users';
 
 function Users() {
   const [items, setItems] = useState([]);
@@ -11,7 +16,7 @@ function Users() {
 
     async function loadUsers() {
       try {
-        const response = await fetch(buildApiUrl('users'));
+        const response = await fetch(USERS_API_URL);
         if (!response.ok) {
           throw new Error('Unable to load users.');
         }
