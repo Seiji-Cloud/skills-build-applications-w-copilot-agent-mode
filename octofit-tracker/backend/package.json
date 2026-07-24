@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "ts-node src/server.ts"
+    "build": "tsc -p tsconfig.json",
+    "dev": "ts-node src/server.ts",
+    "seed": "ts-node src/scripts/seed.ts",
+    "start": "node dist/server.js"
   },
   "dependencies": {
     "@types/cors": "^2.8.19",
@@ -12,6 +15,7 @@
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "mongodb-memory-server": "^10.1.4",
     "mongoose": "^9.8.0",
     "ts-node": "^10.9.2"
   },
