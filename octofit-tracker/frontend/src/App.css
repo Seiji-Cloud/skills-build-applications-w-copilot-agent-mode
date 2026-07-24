@@ -1,0 +1,16 @@
+body {
+  background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
+}
+
+.btn {
+  transition: all 0.2s ease-in-out;
+}
+
+.card {
+  border: 0;
+}
+
+.border {
+  border-color: #dfe9f8 !important;
+}
+
