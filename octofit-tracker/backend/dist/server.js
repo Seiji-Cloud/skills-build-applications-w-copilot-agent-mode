@@ -21,35 +21,35 @@ app.use(express_1.default.json());
 app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', message: 'OctoFit Tracker backend is running', baseUrl });
 });
-app.get('/api/users', async (_req, res) => {
+app.get(['/api/users', '/api/users/'], async (_req, res) => {
     if (!isDatabaseReady) {
         return res.json(data_1.users);
     }
     const users = await models_1.User.find({}).lean();
     res.json(users);
 });
-app.get('/api/teams', async (_req, res) => {
+app.get(['/api/teams', '/api/teams/'], async (_req, res) => {
     if (!isDatabaseReady) {
         return res.json(data_1.teams);
     }
     const teams = await models_1.Team.find({}).lean();
     res.json(teams);
 });
-app.get('/api/activities', async (_req, res) => {
+app.get(['/api/activities', '/api/activities/'], async (_req, res) => {
     if (!isDatabaseReady) {
         return res.json(data_1.activities);
     }
     const activities = await models_1.Activity.find({}).lean();
     res.json(activities);
 });
-app.get('/api/leaderboard', async (_req, res) => {
+app.get(['/api/leaderboard', '/api/leaderboard/'], async (_req, res) => {
     if (!isDatabaseReady) {
         return res.json(data_1.leaderboard);
     }
     const leaderboard = await models_1.LeaderboardEntry.find({}).lean();
     res.json(leaderboard);
 });
-app.get('/api/workouts', async (_req, res) => {
+app.get(['/api/workouts', '/api/workouts/'], async (_req, res) => {
     if (!isDatabaseReady) {
         return res.json(data_1.workouts);
     }

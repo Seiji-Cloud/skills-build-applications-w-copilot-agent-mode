@@ -1,8 +1,21 @@
-export function getApiBaseUrl() {
-  const codespaceName = import.meta.env.VITE_CODESPACE_NAME;
+function inferCodespaceName(hostname) {
+  const match = hostname.match(/^([a-z0-9-]+)-\d+\.app\.github\.dev$/i);
+  return match ? match[1] : '';
+}
 
-  if (codespaceName && codespaceName.trim()) {
-    return `https://${codespaceName.trim()}-8000.app.github.dev`;
+export function getApiBaseUrl() {
+  const configuredCodespaceName = import.meta.env.VITE_CODESPACE_NAME;
+  const codespaceName = configuredCodespaceName?.trim() || '';
+
+  if (codespaceName) {
+    return `https://${codespaceName}-8000.app.github.dev`;
+  }
+
+  if (typeof window !== 'undefined') {
+    const inferredCodespaceName = inferCodespaceName(window.location.hostname);
+    if (inferredCodespaceName) {
+      return `https://${inferredCodespaceName}-8000.app.github.dev`;
+    }
   }
 
   return 'http://localhost:8000';

@@ -27,7 +27,7 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', message: 'OctoFit Tracker backend is running', baseUrl });
 });
 
-app.get('/api/users', async (_req, res) => {
+app.get(['/api/users', '/api/users/'], async (_req, res) => {
   if (!isDatabaseReady) {
     return res.json(fallbackUsers);
   }
@@ -36,7 +36,7 @@ app.get('/api/users', async (_req, res) => {
   res.json(users);
 });
 
-app.get('/api/teams', async (_req, res) => {
+app.get(['/api/teams', '/api/teams/'], async (_req, res) => {
   if (!isDatabaseReady) {
     return res.json(fallbackTeams);
   }
@@ -45,7 +45,7 @@ app.get('/api/teams', async (_req, res) => {
   res.json(teams);
 });
 
-app.get('/api/activities', async (_req, res) => {
+app.get(['/api/activities', '/api/activities/'], async (_req, res) => {
   if (!isDatabaseReady) {
     return res.json(fallbackActivities);
   }
@@ -54,7 +54,7 @@ app.get('/api/activities', async (_req, res) => {
   res.json(activities);
 });
 
-app.get('/api/leaderboard', async (_req, res) => {
+app.get(['/api/leaderboard', '/api/leaderboard/'], async (_req, res) => {
   if (!isDatabaseReady) {
     return res.json(fallbackLeaderboard);
   }
@@ -63,7 +63,7 @@ app.get('/api/leaderboard', async (_req, res) => {
   res.json(leaderboard);
 });
 
-app.get('/api/workouts', async (_req, res) => {
+app.get(['/api/workouts', '/api/workouts/'], async (_req, res) => {
   if (!isDatabaseReady) {
     return res.json(fallbackWorkouts);
   }
